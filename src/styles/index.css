@@ -11,6 +11,7 @@
   --color-cobalt-deep: #142e88;
   --color-hull: #c93517;
   --color-hull-deep: #a82a10;
+  --color-hull-bright: #ff5a36;
 
   --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
   --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
@@ -76,7 +77,7 @@
   padding-block: clamp(5rem, 10vw, 9rem);
 }
 
-/* Matches the light falloff of vessel-bow.webp so the photo has no edge. */
+/* Sunlit water at the surface, darkening toward the waterline. */
 @utility sea-gradient {
   background: linear-gradient(#055069, #08212a 48%, #040d11);
 }
@@ -84,18 +85,30 @@
 /* Motion is an enhancement: without scroll timelines, or with reduced motion,
    everything is simply in place. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-vessel {
-    animation: approach 1.8s var(--ease-swell) both;
+  .hero-fade {
+    animation: surface 1s var(--ease-swell) both;
   }
 
   .hero-copy > * {
     animation: surface 1s var(--ease-swell) both;
+    animation-delay: 0.45s;
   }
   .hero-copy > :nth-child(2) {
-    animation-delay: 0.12s;
+    animation-delay: 0.57s;
   }
-  .hero-copy > :nth-child(3) {
-    animation-delay: 0.22s;
+
+  .porthole {
+    animation: porthole-in 1.4s var(--ease-swell) 0.3s both;
+  }
+  .bob {
+    animation: bob 7s ease-in-out infinite alternate;
+  }
+  .swell {
+    animation: swell 9s linear infinite;
+  }
+  .swell-back {
+    animation-duration: 14s;
+    animation-direction: reverse;
   }
 
   .hero-word > span {
@@ -104,29 +117,11 @@
     animation-delay: calc(0.15s + var(--i) * 0.07s);
   }
 
-  .compass {
-    animation: dial-in 2.4s var(--ease-swell) both;
-  }
-
   .ticker {
     animation: ticker 60s linear infinite;
   }
   .ticker:hover {
     animation-play-state: paused;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .compass-dial {
-      animation: turn linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-    }
-
-    .hero-parallax {
-      animation: sink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-    }
   }
 
   .swap-in {
@@ -175,33 +170,31 @@
     translate: 0 2rem;
   }
 }
-@keyframes approach {
-  from {
-    opacity: 0;
-    transform: translateY(-5%) scale(0.94);
-  }
-}
 @keyframes rise {
   from {
     translate: 0 105%;
   }
 }
-@keyframes dial-in {
+@keyframes porthole-in {
   from {
     opacity: 0;
-    rotate: -50deg;
-    scale: 0.85;
+    scale: 0.6;
+    rotate: -25deg;
   }
 }
-@keyframes turn {
+@keyframes bob {
+  from {
+    translate: -2% 1.5%;
+    rotate: -2deg;
+  }
   to {
-    rotate: 120deg;
+    translate: 2% -1.5%;
+    rotate: 2deg;
   }
 }
-@keyframes sink {
+@keyframes swell {
   to {
-    translate: 0 22%;
-    scale: 1.08;
+    translate: -50% 0;
   }
 }
 @keyframes ticker {
