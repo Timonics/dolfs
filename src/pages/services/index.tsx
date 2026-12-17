@@ -1,100 +1,96 @@
-import React from "react";
-import Nav from "../../components/nav";
-import { additionalServices, services } from "../../lib/services";
-import Footer from "../../components/footer";
-import { Link } from "react-router";
+import fenders from "@/assets/images/services/fenders-barges.webp";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { PageMeta } from "@/components/ui/PageMeta";
+import { additionalServices, services } from "@/content/services";
 
-const ServicesPage: React.FC = () => {
+export default function ServicesPage() {
   return (
-    <div className="space-y-10">
-      <div className="p-2">
-        <Nav />
-      </div>
-      <div className="flex space-y-25 flex-col lg:mt-20 justify-center p-4">
-        <div className="max-w-5xl px-6 mx-auto w-full flex flex-col md:flex-row gap-6 items-center justify-between">
-          <h2 className="text-6xl font-extrabold max-w-sm text-primary">
-            <span
-              style={{ fontFamily: "Inter" }}
-              className="font-light text-gray-900 text-5xl"
+    <>
+      <PageMeta
+        title="Services"
+        description="Ship chandling, lube oils, spare parts, fenders and barges, fresh water, waste removal, tank washing and catering for vessels in Nigeria’s ports."
+      />
+      <PageHeader
+        image={fenders}
+        title="Everything a vessel needs"
+        intro="Our operations span the full spectrum of marine and shipping logistics, from offshore support to chandling and vessel management."
+      />
+
+      <div>
+        {services.map((service, index) => (
+          <section
+            key={service.id}
+            id={service.id}
+            className="grid -scroll-mt-10 even:bg-mist lg:min-h-[42rem] lg:grid-cols-2"
+          >
+            <div
+              className={`relative min-h-80 overflow-hidden sm:min-h-112 ${index % 2 ? "lg:order-2" : ""}`}
             >
-              Discover
-            </span>{" "}
-            Our Services
-          </h2>
-          <p className="max-w-sm text-lg outfit">
-            Our operations span the full spectrum of marine and shipping
-            logistics — from offshore support to chandling and vessel
-            management.
-            <br />
-            <br />
-            At Dolfs Shipping, we don’t just provide services; we deliver
-            reliability, precision, and peace of mind at sea.
-          </p>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-6 max-w-4xl mx-auto w-full sm:max-lg:w-[70%] place-items-center">
-          {services.map((item) => (
-            <div key={item.name} className="flex flex-col gap-2 shadow-2xl p-2 rounded-xl bg-gray-100 transition hover:scale-105 duration-300 ease-in-out">
               <img
-                src={item.img}
-                alt={item.name}
-                className="h-56 w-full rounded-xl object-cover object-center"
+                src={service.image}
+                alt=""
+                loading="lazy"
+                className="drift absolute inset-0 size-full object-cover"
               />
-              <h3 className="text-2xl font-semibold">{item.name}</h3>
-              <p className="font-light">{item.desc}</p>
             </div>
-          ))}
+            <div
+              className={`flex flex-col justify-center px-[clamp(1.25rem,4vw,3rem)] py-14 lg:px-16 xl:px-24 ${
+                index % 2
+                  ? "lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]"
+                  : "lg:pr-[max(3rem,calc((100vw-84rem)/2+3rem))]"
+              }`}
+            >
+              <h2 className="display reveal text-[clamp(2.1rem,4vw,3.75rem)]">
+                {service.name}
+              </h2>
+              <p className="reveal mt-6 max-w-xl text-lg text-slate">
+                {service.description}
+              </p>
+              <ul className="reveal mt-8 grid max-w-xl grid-cols-2 gap-x-8">
+                {service.supplies.map((item) => (
+                  <li
+                    key={item}
+                    className="border-t border-ink/20 py-3 font-semibold"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section className="bg-sea text-white">
+        <div className="shell section">
+          <h2 className="display reveal max-w-3xl text-[clamp(2.25rem,5.5vw,4.75rem)]">
+            Additional marine solutions
+          </h2>
+          <ul className="mt-14">
+            {additionalServices.map(({ name, icon: Icon, description }) => (
+              <li
+                key={name}
+                className="reveal grid gap-x-8 gap-y-3 border-t border-white/25 py-8 md:grid-cols-[3rem_1fr_1fr]"
+              >
+                <Icon
+                  className="size-8"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <h3 className="title text-xl lg:text-2xl">{name}</h3>
+                <p className="text-white/80">{description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </section>
 
-      <div className="flex flex-col gap-6 max-w-2xl w-full mx-auto p-4 my-25">
-        <h3 className="text-4xl text-center font-bold">
-          Additional Marine Solutions
-        </h3>
-        <div className="flex flex-col gap-4 items-center">
-          {additionalServices.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div key={service.name} className="flex items-start gap-4 p-2 w-full">
-                <div
-                  className={`lg:h-20 lg:w-24 w-18 h-16 rounded-xl ${service.bgColor} shadow-xl flex items-center justify-center`}
-                >
-                  <Icon
-                    className={`lg:w-10 lg:h-10 h-8 w-8 ${service.color}`}
-                  />
-                </div>
-                <div className="flex flex-col gap-1 flex-2/3">
-                  <h4 className="text-2xl font-medium">{service.name}</h4>
-                  <p className="">{service.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="px-4 py-4 max-w-xl mx-auto text-center rounded-x outfit text-sm lg:text-lg bg-primary sm:border-4 sm:border-slate-400 shadow-xl shadow-black/30 mt-10 text-white font-semibold">
-        Every project we handle reflects our promise — dependable delivery,
-        safety-first execution, and top-tier service across every tide
-      </div>
-
-      <div className="max-w-xs mx-auto gap-4 bg-linear-to-br from-gray-800 via-gray-950 to-black text-white rounded-xl p-4 my-15 flex flex-col items-center">
-        <h5 className="text-lg font-medium text-center">
-          Let’s Navigate the Future — Together.
-        </h5>
-        <hr className="w-[90%] border-white/20" />
-        <Link
-          to={"/contact-us"}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="outfit px-4 py-2 rounded-full text-white bg-primary"
-        >
-          Contact Our Team.
-        </Link>
-      </div>
-      <div className="p-2">
-        <Footer />
-      </div>
-    </div>
+      <section className="shell section">
+        <p className="title reveal max-w-5xl text-[clamp(1.6rem,3.6vw,3.25rem)]">
+          Every project we handle reflects our promise: dependable delivery,
+          safety-first execution, and top-tier service across every tide.
+        </p>
+      </section>
+    </>
   );
-};
-
-export default ServicesPage;
+}

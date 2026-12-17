@@ -1,71 +1,61 @@
-import React from "react";
-import Nav from "../../components/nav";
-import { services } from "../../lib/vessel-support";
-import Footer from "../../components/footer";
-import { Link } from "react-router";
+import aerial from "@/assets/images/vessel-aerial.webp";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { PageMeta } from "@/components/ui/PageMeta";
+import { supportGroups } from "@/content/vessel-support";
 
-const VesselSupport: React.FC = () => {
+export default function VesselSupportPage() {
   return (
-    <div className="space-y-20">
-      <div className="p-2">
-        <Nav />
-      </div>
+    <>
+      <PageMeta
+        title="Vessel support"
+        description="Marine agency and operational support in Nigeria: port clearance, docking, crew changes, bunkering, repairs, underwater cleaning and waste disposal."
+      />
+      <PageHeader
+        image={aerial}
+        title="From arrival to departure"
+        intro="Marine agency and operational support that keeps vessels running smoothly, safely and efficiently. Every aspect of your vessel’s stay is handled with care and compliance."
+      />
 
-      <section className="flex space-y-25 flex-col lg:mt-20 justify-center">
-        <div className="flex flex-col gap-4 items-center text-center">
-          <h1 className="text-3xl md:text-5xl md:leading-15 max-w-2xl">
-            Supporting Vessel Operations From Arrival to Departure
-          </h1>
-          <p className="max-w-xs md:max-w-sm lg:max-w-lg md:text-lg">
-            Dolfs offers a wide range of marine agency and operational support
-            services designed to help vessels operate smoothly, safely, and
-            efficiently. From port clearance to crew handling and underwater
-            cleaning, we ensure every aspect of your vessel’s stay is handled
-            with care and compliance.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-10 px-6 max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {/* Service Card Component */}
-          {services.map((service, i) => (
-            <div
-              key={i}
-              className="p-6 bg-white rounded-xl shadow-sm border border-gray-400 hover:shadow-md transition duration-200"
-            >
-              <service.icon className="w-10 h-10 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {service.desc}
-              </p>
+      <div className="shell section space-y-24 lg:space-y-36">
+        {supportGroups.map((group) => (
+          <section
+            key={group.id}
+            id={group.id}
+            className="grid gap-10 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-32">
+                <h2 className="display text-[clamp(2.1rem,4vw,3.75rem)] hyphens-auto">
+                  {group.name}
+                </h2>
+                <p className="mt-5 max-w-sm text-lg text-slate">
+                  {group.summary}
+                </p>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="py-20 bg-[#F5F5F5] text-center px-6">
-        <h3 className="text-3xl font-semibold mb-4">
-          Let’s Support Your Vessel Operations
-        </h3>
-        <p className="text-slate-600 max-w-2xl mx-auto mb-6">
-          For agency coordination, repairs, documentation, or specialized vessel
-          support, our team is ready to assist.
-        </p>
-        <Link
-          to={"/contact-us"}
-          onClick={() => window.scrollTo({ behavior: "smooth", top: 0 })}
-          className="px-5 py-4 outfit bg-primary text-white rounded-lg font-medium hover:bg-[#1c398e]/90 transition"
-        >
-          Contact Operations
-        </Link>
-      </section>
-
-      <section className="p-2">
-        <Footer />
-      </section>
-    </div>
+            <ul className="lg:col-span-7">
+              {group.items.map(({ name, icon: Icon, description }) => (
+                <li
+                  key={name}
+                  className="reveal flex gap-5 border-t border-ink/20 py-8 sm:gap-8"
+                >
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-cobalt text-white">
+                    <Icon
+                      className="size-6"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <div>
+                    <h3 className="title text-xl lg:text-2xl">{name}</h3>
+                    <p className="mt-2 max-w-xl text-slate">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   );
-};
-
-export default VesselSupport;
+}

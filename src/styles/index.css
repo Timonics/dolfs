@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+@theme {
+  --color-sea: #03141b;
+  --color-ink: #07191f;
+  --color-slate: #4a5b62;
+  --color-mist: #e8eef0;
+  --color-cobalt: #1b3cae;
+  --color-cobalt-deep: #142e88;
+  --color-hull: #c93517;
+  --color-hull-deep: #a82a10;
+
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --ease-swell: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    @apply bg-hull text-white;
+  }
+}
+
+/* Wide, heavy lettering, after the names painted on ships' bows. */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+/* Matches the light falloff of vessel-bow.webp so the photo has no edge. */
+@utility sea-gradient {
+  background: linear-gradient(#055069, #08212a 48%, #040d11);
+}
+
+/* Motion is an enhancement: without scroll timelines, or with reduced motion,
+   everything is simply in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-vessel {
+    animation: approach 1.8s var(--ease-swell) both;
+  }
+
+  .hero-copy > * {
+    animation: surface 1s var(--ease-swell) both;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.22s;
+  }
+
+  .hero-word > span {
+    display: inline-block;
+    animation: rise 1.1s var(--ease-swell) both;
+    animation-delay: calc(0.15s + var(--i) * 0.07s);
+  }
+
+  .compass {
+    animation: dial-in 2.4s var(--ease-swell) both;
+  }
+
+  .ticker {
+    animation: ticker 60s linear infinite;
+  }
+  .ticker:hover {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .compass-dial {
+      animation: turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    .hero-parallax {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+
+  .swap-in {
+    animation: surface 0.5s var(--ease-swell) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: surface linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .haul {
+      animation: haul linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@keyframes approach {
+  from {
+    opacity: 0;
+    transform: translateY(-5%) scale(0.94);
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 105%;
+  }
+}
+@keyframes dial-in {
+  from {
+    opacity: 0;
+    rotate: -50deg;
+    scale: 0.85;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 120deg;
+  }
+}
+@keyframes sink {
+  to {
+    translate: 0 22%;
+    scale: 1.08;
+  }
+}
+@keyframes ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.14) translateY(-4%);
+  }
+  to {
+    transform: scale(1.14) translateY(4%);
+  }
+}
+@keyframes haul {
+  from {
+    transform: translateX(-12%);
+  }
+}
+
+.menu-dialog {
+  transition:
+    opacity 0.3s,
+    translate 0.45s var(--ease-swell),
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+  opacity: 0;
+  translate: 0 -2rem;
+}
+.menu-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .menu-dialog[open] {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+}
